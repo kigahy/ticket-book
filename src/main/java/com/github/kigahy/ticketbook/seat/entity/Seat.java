@@ -11,4 +11,11 @@ public class Seat {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "seat_id")
     private Long id;
+
+    @Id
+    @Column(name = "seat_number")
+    private String seatNumber;
+
+
+
 }

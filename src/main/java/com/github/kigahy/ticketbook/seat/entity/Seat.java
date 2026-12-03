@@ -1,6 +1,17 @@
 package com.github.kigahy.ticketbook.seat.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Getter
+@Entity
+@NoArgsConstructor
+
+// 인덱싱, 예매가 시작되면 seat좌석번호 조회 엄청 많아짐
+@Table(name = "Seat", indexes = {
+        @Index(name = "idx_performance_seat", columnList = "seat_number")
+})
 
 public class Seat {
 

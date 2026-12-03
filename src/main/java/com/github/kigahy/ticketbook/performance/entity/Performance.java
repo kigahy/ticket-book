@@ -16,6 +16,8 @@ import java.time.LocalDateTime;
 @Getter
 @Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+
+// 인덱싱. 예매 시작된 공연 조회량이 급증할 것을 고려
 @Table(name = "performance", indexes = {
         @Index(name = "idx_reserve_time", columnList = "reserve_time")
 })

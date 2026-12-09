@@ -1,8 +1,10 @@
 package com.github.kigahy.ticketbook.seat.entity;
 
+import com.github.kigahy.ticketbook.performance.entity.Performance;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import com.github.kigahy.ticketbook.seat.entity.Status;
 
 @Getter
 @Entity
@@ -24,13 +26,13 @@ public class Seat {
     private String seatNumber;  //좌석번호
 
     //Performance 소속공연과 1:N 조인
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "performance_id", nullable = false)
-    private String performance;
+    private Performance performance;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private Enumerated status;  // 좌석 선점 상태
+    private Status status;  // 좌석 선점 상태
 
 
 }
